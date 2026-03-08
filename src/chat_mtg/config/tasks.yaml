@@ -1,0 +1,30 @@
+card_extraction:
+  description: >
+    Extract the relevant cards from the following scenario.
+    <SCENARIO>
+    {scenario}
+    </SCENARIO>
+  expected_output: >
+    Dictionary of card names found in the provided scenario.
+  agent: card_extractor
+
+card_research:
+  description: >
+    For each card name found in the card_extractor output, use the card_search_tool to submit submit each name individually to the Scryfall API.
+  expected_output: >
+    Exact output of the card search tool.
+  agent: card_researcher
+
+judge_task:
+  description: >
+    Review the card details you got alongside your rulebook knowledge and the described scenario.
+    Make a ruling based on how the card details and relevant rules from the rulebook interact.
+    Make sure your ruling is comprehensive and accurate, yet easily understandable by the players.
+
+    <SCENARIO>
+    {scenario}
+    </SCENARIO>
+  expected_output: >
+    A comprehensive ruling on the described scenario including supporting rules from the rulebook.
+    Formatted as string.
+  agent: judge
