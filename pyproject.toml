@@ -1,0 +1,29 @@
+[project]
+name = "chat_mtg"
+version = "0.1.0"
+description = "chat_mtg using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.2.1",
+    "crewai",
+    "scrython",
+    "ollama",
+    "aiohttp",
+    "asyncio"
+]
+
+[project.scripts]
+chat_mtg = "chat_mtg.main:run"
+run_crew = "chat_mtg.main:run"
+train = "chat_mtg.main:train"
+replay = "chat_mtg.main:replay"
+test = "chat_mtg.main:test"
+run_with_trigger = "chat_mtg.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
